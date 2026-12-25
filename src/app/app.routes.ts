@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
-import { Dashboard } from './dashboard/dashboard';
-import { About } from './about/about';
+
+const loadDashboard = () => import('./dashboard/dashboard').then((m) => m.Dashboard);
 
 export const routes: Routes = [
-  { path: '', component: Dashboard },
-  { path: 'dashboard', component: Dashboard },
-  { path: 'about', component: About },
+  { path: '', loadComponent: loadDashboard, pathMatch: 'full' },
+  { path: 'dashboard', loadComponent: loadDashboard },
+  {
+    path: 'about',
+    loadComponent: () => import('./about/about').then((m) => m.About),
+  },
 ];

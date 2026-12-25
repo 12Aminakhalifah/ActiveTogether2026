@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.form-panel {
+  background: white;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+h2 {
+  margin: 0 0 24px;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 24px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.form-actions {
+  margin-top: 20px;
+}
+
+.feedback {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.success {
+  background: #e6f4eb;
+  color: #155e36;
+}
+
+.error {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+@media (min-width: 700px) {
+  .form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .form-actions button {
+    width: 100%;
+  }
+}

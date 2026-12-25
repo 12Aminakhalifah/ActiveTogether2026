@@ -1,13 +1,106 @@
-<form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-  <h2>Zum Kurs anmelden!</h2>
-  <input placeholder="Name" type="input" formControlName="name" /><br />
-  <input placeholder="Geburtsdatum" type="date" formControlName="birthdate" /><br />
-  <select formControlName="courseId">
-    <option value="" disabled>Bitte auswählen</option>
-    @for (course of store.courses(); track $index) {
-      <option [ngValue]="course.id">{{ course.name }}</option>
-    }
-  </select>
+<section class="form-panel" aria-labelledby="signup-title">
+  <h2 id="signup-title">Zum Kurs anmelden</h2>
 
-  <button type="submit">Erfassen</button>
-</form>
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-fields">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Name</mat-label>
+
+        <input matInput formControlName="name" autocomplete="name" required />
+
+        @if (fields.name.hasError('required')) {
+          <mat-error>Bitte gib deinen Namen ein.</mat-error>
+        } @else if (fields.name.hasError('minlength')) {
+          <mat-error>Mindestens 2 Zeichen eingeben.</mat-error>
+        } @else if (fields.name.hasError('maxlength')) {
+          <mat-error>Maximal 80 Zeichen eingeben.</mat-error>
+        } @else if (fields.name.hasError('pattern')) {
+          <mat-error> Bitte gib einen gültigen Namen ohne äußere Leerzeichen ein. </mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Geburtsdatum</mat-label>
+
+        <input
+          matInput
+          [matDatepicker]="picker"
+          formControlName="birthdate"
+          placeholder="TT.MM.JJJJ"
+          [min]="minBirthdate"
+          [max]="maxBirthdate"
+          autocomplete="bday"
+          required
+        />
+
+        <mat-datepicker-toggle matIconSuffix [for]="picker"> </mat-datepicker-toggle>
+
+        <mat-datepicker #picker startView="multi-year"> </mat-datepicker>
+
+        @if (fields.birthdate.hasError('matDatepickerParse')) {
+          <mat-error>Bitte gib ein gültiges Datum ein.</mat-error>
+        } @else if (fields.birthdate.hasError('required')) {
+          <mat-error>Bitte gib dein Geburtsdatum ein.</mat-error>
+        } @else if (fields.birthdate.hasError('matDatepickerMin')) {
+          <mat-error>Das Datum muss ab dem 01.01.1900 liegen.</mat-error>
+        } @else if (fields.birthdate.hasError('matDatepickerMax')) {
+          <mat-error>Das Datum darf nicht in der Zukunft liegen.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>E-Mail</mat-label>
+
+        <input matInput type="email" formControlName="email" autocomplete="email" required />
+
+        @if (fields.email.hasError('required')) {
+          <mat-error>Bitte gib deine E-Mail-Adresse ein.</mat-error>
+        } @else if (fields.email.hasError('email')) {
+          <mat-error>Bitte gib eine gültige E-Mail-Adresse ein.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Kurs auswählen</mat-label>
+
+        <mat-select formControlName="courseId" required>
+          @for (course of store.courses(); track course.id) {
+            <mat-option [value]="course.id">
+              {{ course.name }}
+            </mat-option>
+          }
+        </mat-select>
+
+        @if (fields.courseId.hasError('required')) {
+          <mat-error>Bitte wähle einen Kurs aus.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-checkbox formControlName="newsletter">
+      Newsletter für neue Kursangebote abonnieren (optional)
+    </mat-checkbox>
+
+    <div class="form-actions">
+      <button
+        mat-flat-button
+        type="submit"
+        [disabled]="saving() || store.coursesLoading() || !!store.coursesError()"
+      >
+        {{ saving() ? 'Wird gespeichert …' : 'Anmeldung erfassen' }}
+      </button>
+    </div>
+
+    @if (successMessage()) {
+      <p class="feedback success" role="status">
+        {{ successMessage() }}
+      </p>
+    }
+
+    @if (errorMessage()) {
+      <p class="feedback error" role="alert">
+        {{ errorMessage() }}
+      </p>
+    }
+  </form>
+</section>

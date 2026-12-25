@@ -1,9 +1,14 @@
 import { Injectable, signal } from '@angular/core';
+import { Course, Registration } from './models';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Store {
-  courses = signal<any>([]);
-  registrations = signal<any>([]);
+  readonly courses = signal<Course[]>([]);
+  readonly registrations = signal<Registration[]>([]);
+  readonly coursesLoading = signal(true);
+  readonly registrationsLoading = signal(true);
+  readonly coursesError = signal('');
+  readonly registrationsError = signal('');
 }

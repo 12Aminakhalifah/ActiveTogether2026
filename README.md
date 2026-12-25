@@ -1,59 +1,61 @@
 # ActiveTogether2026
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.15.
+Einzelübung – Angular Material und CSS Grid
 
-## Development server
+## Funktionen
 
-To start a local development server, run:
+- Übersicht der verfügbaren Sportkurse
+- Übersicht aller Kursanmeldungen
+- Kursanmeldung mit Angular Material und Reactive Forms
+- Formularvalidierung mit feldbezogenen Fehlermeldungen
+- Responsive Darstellung mit CSS Grid
 
-```bash
-ng serve
-```
+## Installation und Start
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Voraussetzungen: Node.js 24 und npm.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abhängigkeiten installieren:
 
 ```bash
-ng generate --help
+npm ci
 ```
 
-## Building
-
-To build the project run:
+Backend im ersten Terminal starten:
 
 ```bash
-ng build
+npm run server
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Frontend im zweiten Terminal starten:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Die Anwendung ist unter http://localhost:4200 erreichbar.
+Das Backend läuft auf Port 5000.
 
-For end-to-end (e2e) testing, run:
+## Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Responsive Design
 
-## Additional Resources
+- Desktop ab 992 px: 10 von 12 Spalten, horizontal zentriert
+- Desktop-Zeilenhöhe: 120 px, vertikal zentrierte Inhalte
+- Mobile: 12 von 12 Spalten, automatische Zeilenhöhe
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Technologiebegründung
+
+Die Begründung für die Wahl von CSS Grid befindet sich
+in der Datei `Technologiebegruendung.txt`.
+
+## Ausgangsprojekt
+
+https://github.com/juliaschabasser/activeTogether2026_7
+
+## Autorin
+
+Amina Khalifah

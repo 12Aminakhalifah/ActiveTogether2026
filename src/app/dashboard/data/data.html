@@ -1,49 +1,136 @@
-<table>
-  <tr>
-    <th>Kurs</th>
-    <th>Veranstaltungsort</th>
-    <th>Adresse des Veranstaltungsortes</th>
-    <th>Öffentlich erreichbar?</th>
-    <th>Kursleiter</th>
-    <th>Alle Termine</th>
-  </tr>
-  @for (course of store.courses(); track $index) {
-    <tr>
-      <td>{{ course.name }}</td>
-      <td>{{ course.eventLocation.name }}</td>
-      <td>{{ course.eventLocation.address }}</td>
-      <td>{{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</td>
-      <td>{{ course.instructor }}</td>
-      <td>
-        <ul>
-          @for (date of course.dates; track $index) {
-            <li>
-              <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
-              <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
-            </li>
-          }
-        </ul>
-      </td>
-    </tr>
-  }
-</table>
+<section class="data-section" aria-labelledby="courses-title">
+  <h2 id="courses-title">Kursübersicht</h2>
 
-<h1>Alle Anmeldungen</h1>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Geburtsdatum</th>
-      <th>Kurs</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for(registration of store.registrations(); track $index) {
-    <tr>
-      <td>{{ registration.name }}</td>
-      <td>{{ registration.birthdate }}</td>
-      <td>{{ registration.course?.name }}</td>
-    </tr>
-    }
-  </tbody>
-</table>
+  @if (store.coursesLoading()) {
+    <p role="status">Kurse werden geladen …</p>
+  } @else if (store.coursesError()) {
+    <p role="alert">{{ store.coursesError() }}</p>
+    <button mat-button (click)="backend.getCourses()">Erneut versuchen</button>
+  } @else if (!store.courses().length) {
+    <p>Derzeit sind keine Kurse verfügbar.</p>
+  } @else {
+    <div class="data-grid course-grid" role="table" aria-labelledby="courses-title">
+      <div class="grid-header grid-row" role="row">
+        <div role="columnheader">Kurs</div>
+        <div role="columnheader">Veranstaltungsort</div>
+        <div role="columnheader">Adresse</div>
+        <div role="columnheader">Öffentlich erreichbar?</div>
+        <div role="columnheader">Kursleitung</div>
+        <div role="columnheader">Alle Termine</div>
+      </div>
+
+      @for (course of store.courses(); track course.id) {
+        <div class="grid-row data-row" role="row">
+          <div class="cell course-name" role="cell">
+            <span class="mobile-label" aria-hidden="true">Kurs</span>
+            {{ course.name }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true"> Veranstaltungsort </span>
+            {{ course.eventLocation.name }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Adresse</span>
+            {{ course.eventLocation.address }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true"> Öffentlich erreichbar? </span>
+
+            <span
+              class="transport-status"
+              [class.available]="course.eventLocation.venueByPublicTansport"
+            >
+              {{ course.eventLocation.venueByPublicTansport ? 'Ja' : 'Nein' }}
+            </span>
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Kursleitung</span>
+            {{ course.instructor }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Alle Termine</span>
+
+            <ul class="dates">
+              @for (date of course.dates; track $index) {
+                <li>
+                  {{ date.begin | date: 'dd.MM.yyyy' }}
+
+                  @if ((date.begin | date: 'dd.MM.yyyy') === (date.end | date: 'dd.MM.yyyy')) {
+                    <span>
+                      {{ date.begin | date: 'HH:mm' }}–
+                      {{ date.end | date: 'HH:mm' }}
+                    </span>
+                  } @else {
+                    <span>
+                      {{ date.begin | date: 'HH:mm' }} –
+                      {{ date.end | date: 'dd.MM.yyyy HH:mm' }}
+                    </span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<section class="data-section" aria-labelledby="registrations-title">
+  <h2 id="registrations-title">Alle Anmeldungen</h2>
+
+  @if (store.registrationsLoading()) {
+    <p role="status">Anmeldungen werden geladen …</p>
+  } @else if (store.registrationsError()) {
+    <p role="alert">{{ store.registrationsError() }}</p>
+    <button mat-button (click)="backend.getRegistrations()">Erneut versuchen</button>
+  } @else if (!store.registrations().length) {
+    <p>Es liegen noch keine Anmeldungen vor.</p>
+  } @else {
+    <div class="data-grid registration-grid" role="table" aria-labelledby="registrations-title">
+      <div class="grid-header grid-row" role="row">
+        <div role="columnheader">Name</div>
+        <div role="columnheader">Geburtsdatum</div>
+        <div role="columnheader">E-Mail</div>
+        <div role="columnheader">Newsletter</div>
+        <div role="columnheader">Kurs</div>
+      </div>
+
+      @for (registration of store.registrations(); track registration.id) {
+        <div class="grid-row data-row" role="row">
+          <div class="cell course-name" role="cell">
+            <span class="mobile-label" aria-hidden="true">Name</span>
+            {{ registration.name }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Geburtsdatum</span>
+            {{ registration.birthdate | date: 'dd.MM.yyyy' }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">E-Mail</span>
+            {{ registration.email || '–' }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Newsletter</span>
+            {{
+              registration.newsletter === undefined ? '–' : registration.newsletter ? 'Ja' : 'Nein'
+            }}
+          </div>
+
+          <div class="cell" role="cell">
+            <span class="mobile-label" aria-hidden="true">Kurs</span>
+            {{ registration.course?.name || '–' }}
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

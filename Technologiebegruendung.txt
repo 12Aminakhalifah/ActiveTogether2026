@@ -1,0 +1,7 @@
+**Technologiebegründung – CSS Grid**
+
+Ich habe mich für CSS Grid anstelle von Bootstrap Grid entschieden, da es eine flexible und responsive Gestaltung ohne zusätzliche Bibliothek ermöglicht.
+
+Beide Tabellen wurden mithilfe von CSS Grid umgesetzt. Das äußere Raster besteht aus zwölf gleich breiten Spalten. Ab einer Bildschirmbreite von 992 px belegt der Inhalt zehn horizontal zentrierte Spalten. Auf mobilen Geräten werden alle zwölf Spalten genutzt.
+
+Eine gemeinsame Spaltendefinition gewährleistet die einheitliche Ausrichtung der Kopf- und Datenzeilen. Im Desktop-Modus beträgt die Höhe der Datenzeilen 120 px, wobei die Inhalte vertikal zentriert sind. Im Mobile-Modus passt sich die Zeilenhöhe automatisch dem Inhalt an.
